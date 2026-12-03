@@ -1,6 +1,6 @@
 // Keeps the whole guide on the phone after the first visit, so it still
 // opens on the trail without signal. Change VERSION whenever content changes.
-const VERSION = 'rutes-v2';
+const VERSION = 'rutes-v3';
 const FILES = [
   './',
   'index.html',
