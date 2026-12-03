@@ -1,6 +1,7 @@
 // Keeps the whole guide on the phone after the first visit, so it still
-// opens on the trail without signal. Change VERSION whenever content changes.
-const VERSION = 'rutes-v4';
+// opens on the trail without signal. Change VERSION whenever content changes,
+// together with the "Versió" line in the footer of index.html.
+const VERSION = 'rutes-v5';
 const FILES = [
   './',
   'index.html',
@@ -19,7 +20,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

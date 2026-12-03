@@ -8,6 +8,7 @@ Web: https://rutes-joan-frontera.github.io/
 - `index.html` – tota la pàgina (text, estils i el petit codi que hi ha)
 - `img/` – fotos i icones
 - `sw.js` – guarda la guia al mòbil perquè funcioni sense cobertura.
-  Quan canviïs el contingut, puja el número de `VERSION` (rutes-v2 → rutes-v3).
+  Quan canviïs el contingut, puja la versió a dos llocs: `VERSION` a `sw.js`
+  (rutes-v5 → rutes-v6) i la línia «Versió» al peu de `index.html`.
 
 Basada en el fulletó de Pere Prat Puig (2025).
