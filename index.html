@@ -313,6 +313,64 @@ footer .version {
   color: #a7a093;
 }
 footer .version span { white-space: nowrap; }
+
+/* ---------- Postcard ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pc-step { font-size: 1.15rem; margin: 1.6rem 0 .7rem; }
+.pc-photos {
+  display: flex; gap: .55rem;
+  margin: 0 calc(-1 * var(--pad)); padding: .4rem var(--pad) .6rem;
+  overflow-x: auto; scrollbar-width: none;
+}
+.pc-photos::-webkit-scrollbar { display: none; }
+.pc-photos > * {
+  flex: none; position: relative; width: 4.75rem; height: 4.75rem; padding: 0;
+  border: 0; border-radius: 10px; overflow: hidden; cursor: pointer;
+  background: #e9e4d8 center / cover no-repeat;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.pc-photos img { width: 100%; height: 100%; object-fit: cover; }
+.pc-photos .is-on { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink); }
+.pc-photos > *:focus-visible, .pc-own:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pc-own {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem;
+  font: 600 .75rem/1.1 var(--sans); color: var(--ink); text-align: center;
+  background-color: var(--card) !important; border: 1.5px dashed #a39b8b !important;
+}
+.pc-own svg { width: 1.5rem; height: 1.5rem; }
+.pc-own.has-photo { border: 0 !important; color: transparent; }
+.pc-own.has-photo svg { display: none; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.seg button {
+  display: flex; align-items: center; gap: .55rem;
+  min-height: 3.25rem; padding: .5rem .8rem;
+  font: 600 .9375rem/1.2 var(--sans); color: var(--ink); text-align: left;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.seg .mk { width: 1.4rem; height: .7rem; }
+.pc-msg {
+  display: block; width: 100%; min-height: 6.5rem; padding: .8rem .9rem;
+  font: italic 1.125rem/1.45 var(--serif); color: var(--ink);
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; resize: vertical;
+}
+.pc-msg:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pc-count { font: 500 .8125rem/1.3 var(--sans); color: var(--muted); text-align: right; margin: .35rem 0 0; }
+.pc-preview { margin: 1.75rem 0 1.25rem; }
+.pc-preview canvas {
+  display: block; width: 100%; height: auto; border-radius: 6px; background: #eee;
+  box-shadow: 0 8px 28px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.1);
+}
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  width: 100%; min-height: 3.25rem; margin: 0 0 .65rem;
+  font: 700 1.0625rem/1 var(--sans); color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer;
+}
+.btn svg { width: 1.25rem; height: 1.25rem; }
+.btn--main { background: var(--ink); color: #fff; }
+.btn[hidden], .source[hidden] { display: none; }
+footer .free { font: 500 .875rem/1.45 var(--sans); color: #e7e1d4; max-width: 19rem; margin: 1.25rem auto 0; }
 </style>
 </head>
 <body>
@@ -332,6 +390,7 @@ footer .version span { white-space: nowrap; }
   <a href="#ferrada"><span class="mk mk--vermell" aria-hidden="true"></span>Via Ferrada</a>
   <a href="#historia">Història</a>
   <a href="#menjar">On menjar</a>
+  <a href="#postal">Postal</a>
   <a href="#emergencies" class="nav-sos">112</a>
 </nav>
 
@@ -559,6 +618,54 @@ footer .version span { white-space: nowrap; }
     </div>
   </section>
 
+  <section id="postal">
+    <div class="wrap">
+      <p class="eyebrow">Comparteix</p>
+      <h2>Envia una postal</h2>
+      <p>Has fet una de les rutes? Fes-ne una postal i envia-la a qui vulguis per WhatsApp, correu o el que facis servir.</p>
+
+      <h3 class="pc-step">1. Tria una foto</h3>
+      <div class="pc-photos">
+        <label class="pc-own" id="pc-own">
+          <input type="file" id="pc-file" accept="image/*" class="sr-only">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span>La teva foto</span>
+        </label>
+        <button type="button" class="is-on" aria-pressed="true" data-src="img/torrent-cascada.webp" data-route="torrent"><img src="img/torrent-cascada.webp" alt="Salt d'aigua al Torrent dels Abadals" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="img/torrent-escala.webp" data-route="torrent"><img src="img/torrent-escala.webp" alt="Escala de fusta al Torrent" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="img/ferrada-montserrat.webp" data-route="ferrada"><img src="img/ferrada-montserrat.webp" alt="Via ferrada amb Montserrat al fons" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="img/ferrada-paret.webp" data-route="ferrada"><img src="img/ferrada-paret.webp" alt="Paret de la via ferrada" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="img/ferrada-rapel.webp" data-route="ferrada"><img src="img/ferrada-rapel.webp" alt="Ràpel a la via ferrada" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="img/pont-vell.webp"><img src="img/pont-vell.webp" alt="El Pont Vell" loading="lazy"></button>
+      </div>
+
+      <h3 class="pc-step">2. Quina ruta has fet?</h3>
+      <div class="seg">
+        <button type="button" aria-pressed="true" data-route="torrent"><span class="mk" aria-hidden="true"></span>Torrent dels Abadals</button>
+        <button type="button" aria-pressed="false" data-route="ferrada"><span class="mk mk--vermell" aria-hidden="true"></span>Via Ferrada</button>
+      </div>
+
+      <h3 class="pc-step"><label for="pc-msg">3. Escriu un missatge</label></h3>
+      <textarea id="pc-msg" class="pc-msg" maxlength="120" rows="3" placeholder="Records des de Castellbell i el Vilar!"></textarea>
+      <p class="pc-count">Queden <span id="pc-left">120</span> caràcters</p>
+
+      <figure class="pc-preview">
+        <canvas id="pc-canvas" width="1200" height="1500" role="img" aria-label="Previsualització de la postal"></canvas>
+      </figure>
+
+      <button type="button" class="btn btn--main" id="pc-share" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        Envia la postal
+      </button>
+      <button type="button" class="btn" id="pc-save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        Desa la imatge
+      </button>
+      <p class="source" id="pc-hint" hidden style="margin-top:0">Després la pots enviar des de la galeria o adjuntar-la a un correu.</p>
+      <p class="source" style="margin-top:.75rem">La foto i el missatge no surten del teu mòbil fins que tu envies la postal. Aquesta web no en guarda res.</p>
+    </div>
+  </section>
+
   <section id="emergencies">
     <div class="wrap">
       <p class="eyebrow">Seguretat</p>
@@ -580,8 +687,9 @@ footer .version span { white-space: nowrap; }
   <p class="title">Les Rutes Joan Frontera</p>
   <p>Castellbell i el Vilar</p>
   <p style="margin-top:1rem;font-style:italic">Pere Prat Puig · 2025</p>
+  <p class="free">Aquesta guia és gratuïta: mai et demanarà diners ni dades personals.</p>
   <p class="small" id="offline" hidden>Un cop oberta, aquesta guia es pot consultar sense cobertura.</p>
-  <p class="version"><span>Versió 7</span> · <span>3 de desembre de 2026</span></p>
+  <p class="version"><span>Versió 8</span> · <span>3 de desembre de 2026</span></p>
 </footer>
 
 <script>
@@ -616,5 +724,6 @@ if ('serviceWorker' in navigator) {
   document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
 })();
 </script>
+<script src="postal.js" defer></script>
 </body>
 </html>
