@@ -92,7 +92,7 @@ strong { font-weight: 700; }
 .hero__text {
   position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
   padding: 0 var(--pad) calc(2rem + env(safe-area-inset-bottom));
-  max-width: 44rem; margin: 0 auto;
+  max-width: 40rem; margin: 0 auto;
 }
 .hero .eyebrow { color: rgba(255,255,255,.92); }
 .hero h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); letter-spacing: -.01em; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
@@ -120,6 +120,8 @@ strong { font-weight: 700; }
 .nav a .mk { width: 1.1rem; height: .55rem; }
 .nav a { flex: none; }
 .nav a[aria-current="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.nav a:first-child { margin-left: auto; }
+.nav a:last-child { margin-right: auto; }
 
 /* ---------- Layout ---------- */
 main { display: block; }
@@ -659,10 +661,10 @@ footer .free { font: 500 .875rem/1.45 var(--sans); color: #e7e1d4; max-width: 19
       </button>
       <button type="button" class="btn" id="pc-save">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-        Desa la imatge
+        Desa la postal
       </button>
-      <p class="source" id="pc-hint" hidden style="margin-top:0">Després la pots enviar des de la galeria o adjuntar-la a un correu.</p>
-      <p class="source" style="margin-top:.75rem">La foto i el missatge no surten del teu mòbil fins que tu envies la postal. Aquesta web no en guarda res.</p>
+      <p class="source" id="pc-hint" hidden style="margin-top:0">Desa-la i envia-la per WhatsApp, correu o com vulguis.</p>
+      <p class="source" style="margin-top:.75rem">Les postals són privades entre qui les envia i qui les rep: aquesta web no les veu ni en guarda cap dada.</p>
     </div>
   </section>
 
@@ -689,7 +691,7 @@ footer .free { font: 500 .875rem/1.45 var(--sans); color: #e7e1d4; max-width: 19
   <p style="margin-top:1rem;font-style:italic">Pere Prat Puig · 2025</p>
   <p class="free">Aquesta guia és gratuïta: mai et demanarà diners ni dades personals.</p>
   <p class="small" id="offline" hidden>Un cop oberta, aquesta guia es pot consultar sense cobertura.</p>
-  <p class="version"><span>Versió 8</span> · <span>3 de desembre de 2026</span></p>
+  <p class="version"><span>Versió 9</span> · <span>3 de desembre de 2026</span></p>
 </footer>
 
 <script>
