@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les Rutes Joan Frontera · Castellbell i el Vilar</title>
+<meta name="description" content="Guia de les Rutes Joan Frontera: la Ruta del Torrent dels Abadals i la Via Ferrada del Turó del Marquès, als entorns del Barri Burés de Castellbell i el Vilar.">
+<meta name="theme-color" content="#1c1a17">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Les Rutes Joan Frontera">
+<meta property="og:description" content="Paisatge, Història, Aventura · Castellbell i el Vilar">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rutes-joan-frontera.github.io/">
+<meta property="og:image" content="https://rutes-joan-frontera.github.io/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ca_ES">
+<link rel="canonical" href="https://rutes-joan-frontera.github.io/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/torrent-cascada.webp" fetchpriority="high">
+<style>
+:root {
+  --paper: #fbf9f4;
+  --card: #ffffff;
+  --ink: #1c1a17;
+  --muted: #57514a;
+  --rule: #e2dccf;
+  --accent: #2d5a3b;
+  --yellow: #f2d21b;
+  --red: #d62a1e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pad: 1.25rem;
+  --radius: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 4.25rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.1875rem/1.62 var(--serif);
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 700; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0 0 1em; }
+strong { font-weight: 700; }
+
+/* Trail marker: the painted sign, colour over black */
+.mk {
+  --c: var(--yellow);
+  display: inline-block;
+  flex: none;
+  width: 2rem; height: .95rem;
+  background: linear-gradient(var(--c) 0 50%, #000 50% 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.18);
+  vertical-align: -.1em;
+}
+.mk--vermell { --c: var(--red); }
+.mk--lg { width: 3rem; height: 1.4rem; }
+
+.eyebrow {
+  font: 600 .8125rem/1.3 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 .6rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  height: 88vh; height: 88svh;
+  min-height: 30rem; max-height: 56rem;
+  background: #2a2a26;
+  color: #fff;
+  overflow: hidden;
+}
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 40%, rgba(0,0,0,.82) 100%);
+}
+.hero__text {
+  position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
+  padding: 0 var(--pad) calc(2rem + env(safe-area-inset-bottom));
+  max-width: 44rem; margin: 0 auto;
+}
+.hero .eyebrow { color: rgba(255,255,255,.92); }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); letter-spacing: -.01em; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.hero__tag { font-style: italic; font-size: 1.25rem; margin: .7rem 0 0; color: rgba(255,255,255,.95); }
+
+/* ---------- Sticky section nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; gap: .4rem;
+  padding: .6rem 1rem;
+  background: rgba(251,249,244,.96);
+  -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 2.75rem; padding: 0 .8rem;
+  font: 600 .9rem/1 var(--sans);
+  text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--card);
+}
+.nav a .mk { width: 1.1rem; height: .55rem; }
+.nav a { flex: none; }
+.nav a[aria-current="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ---------- Layout ---------- */
+main { display: block; }
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 var(--pad); }
+section { padding: 2.75rem 0 1rem; }
+section + section { border-top: 1px solid var(--rule); }
+h2 { font-size: clamp(1.85rem, 7.5vw, 2.4rem); margin-bottom: 1.1rem; }
+h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+.lead { font-size: 1.375rem; line-height: 1.5; }
+
+/* Full-bleed photos on phones, framed on wider screens */
+.photo { margin: 0 calc(-1 * var(--pad)) 1.5rem; }
+.photo img { width: 100%; }
+@media (min-width: 42rem) {
+  .photo { margin-left: 0; margin-right: 0; }
+  .photo img { border-radius: var(--radius); }
+}
+
+/* Swipeable photo strip */
+.strip {
+  display: flex; gap: .75rem;
+  margin: 0 calc(-1 * var(--pad)) 1.5rem;
+  padding: 0 var(--pad);
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip img { flex: none; width: 86%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; scroll-snap-align: center; }
+.strip-hint { font: 500 .875rem/1.3 var(--sans); color: var(--muted); margin: -.9rem 0 1.5rem; }
+@media (min-width: 42rem) {
+  .strip { margin: 0 0 1.5rem; padding: 0; }
+  .strip img { width: calc(50% - .375rem); }
+  .strip-hint { display: none; }
+}
+
+/* ---------- Components ---------- */
+.routes { display: grid; gap: .75rem; margin: 1.5rem 0 .5rem; }
+.route {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .3rem 1rem;
+  padding: 1.1rem 1.1rem;
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.route .mk { grid-row: span 2; }
+.route__name { font-weight: 700; font-size: 1.2rem; line-height: 1.25; }
+.route__meta { grid-column: 2; font: 500 .9375rem/1.35 var(--sans); color: var(--muted); }
+.route__go { grid-row: 1 / span 2; grid-column: 3; font: 400 1.5rem/1 var(--sans); color: var(--muted); }
+.route:active { background: #f3efe6; }
+
+.sign {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.1rem; margin: 1.5rem 0;
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+  font-size: 1.0625rem; line-height: 1.45;
+}
+.sign p { margin: 0; }
+
+.trams { display: grid; gap: .75rem; margin: 1.25rem 0; }
+.tram {
+  position: relative;
+  padding: 1rem 1.1rem 1rem 1.35rem;
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+}
+.tram::before {
+  content: ""; position: absolute; left: 0; top: .9rem; bottom: .9rem; width: 4px;
+  background: linear-gradient(var(--yellow) 0 50%, #000 50% 100%); border-radius: 0 2px 2px 0;
+}
+.tram h3 { font-size: 1.2rem; margin-bottom: .25rem; }
+.tram p { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 1.75rem; padding: 0;
+  border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule);
+}
+.stats div { padding: .9rem .25rem .8rem; text-align: center; }
+.stats div + div { border-left: 1px solid var(--rule); }
+.stats dd { margin: 0; font-size: 1.6rem; white-space: nowrap; font-weight: 700; line-height: 1.1; }
+.stats dt { font: 600 .75rem/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .35rem; }
+.stats div { display: flex; flex-direction: column-reverse; }
+
+.features { list-style: none; padding: 0; margin: .5rem 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.features li {
+  padding: .85rem .9rem; background: var(--card);
+  border: 1px solid var(--rule); border-radius: 10px;
+  font-size: 1.0625rem; line-height: 1.3;
+}
+.features b { display: block; font-size: 1.6rem; line-height: 1.1; }
+
+.gear {
+  margin: 1.5rem 0; padding: 1.2rem 1.2rem 1.1rem;
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+  border-top: 0;
+  position: relative; overflow: hidden;
+}
+.gear::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  background: linear-gradient(var(--red) 0 50%, #000 50% 100%);
+}
+.gear h3 { margin: .35rem 0 .75rem; font-size: 1.25rem; }
+.gear ul { list-style: none; margin: 0; padding: 0; }
+.gear li { display: flex; align-items: center; gap: .75rem; padding: .55rem 0; font-size: 1.125rem; }
+.gear li + li { border-top: 1px solid var(--rule); }
+.gear li::before {
+  content: ""; flex: none; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+
+.maplink {
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 2.75rem; padding: 0 1rem; margin: -.25rem 0 1.5rem;
+  font: 600 .9375rem/1 var(--sans); text-decoration: none;
+  color: #fff; background: var(--accent); border-radius: 999px;
+}
+.maplink svg { width: 1.1rem; height: 1.1rem; }
+
+.note { font-size: 1rem; color: var(--muted); font-style: italic; margin-top: -.4rem; }
+
+blockquote {
+  margin: 1.75rem 0; padding: 0 0 0 1.1rem;
+  border-left: 3px solid var(--ink);
+  font-size: 1.375rem; line-height: 1.45; font-style: italic;
+}
+
+.history + .history { margin-top: 2.5rem; padding-top: 2.25rem; border-top: 1px solid var(--rule); }
+
+.eat { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 1.25rem; }
+.eat img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.eat img:first-child { grid-row: span 2; }
+
+/* Cards, notes, route steps, emergency */
+.box {
+  margin: 1.5rem 0; padding: 1.15rem 1.2rem;
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+}
+.box h3 { font-size: 1.25rem; margin: 0 0 .6rem; }
+.box p { font-size: 1.0625rem; line-height: 1.5; }
+.box p:last-child { margin-bottom: 0; }
+.box .maplink { margin: .1rem 0 1rem; }
+.source { font: 500 .875rem/1.45 var(--sans); color: var(--muted); margin: -.6rem 0 1.5rem; }
+
+.notes { list-style: none; margin: 0; padding: 0; }
+.notes li { position: relative; padding: .6rem 0 .6rem 2.1rem; font-size: 1.0625rem; line-height: 1.45; }
+.notes li + li { border-top: 1px solid var(--rule); }
+.notes li::before {
+  content: "!"; position: absolute; left: 0; top: .72rem;
+  width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--ink); color: #fff; font: 700 .85rem/1.35rem var(--sans); text-align: center;
+}
+.notes a { font-weight: 700; }
+
+.steps { list-style: none; margin: .25rem 0 1.5rem; padding: 0; }
+.steps li { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 0 0 1.05rem 2rem; }
+.steps li::before {
+  content: ""; position: absolute; z-index: 1; left: .25rem; top: .4rem;
+  width: .95rem; height: .95rem; border-radius: 50%;
+  background: var(--paper); border: 3px solid var(--ink);
+}
+.steps li::after { content: ""; position: absolute; left: .67rem; top: 1rem; bottom: -.4rem; width: 2px; background: #a39b8b; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li:last-child::after { display: none; }
+.steps li.top::before { background: var(--yellow); border-color: #000; }
+.steps b { font-weight: 700; font-size: 1.125rem; line-height: 1.35; }
+.steps .km { font: 600 .875rem/1.6rem var(--sans); color: var(--muted); white-space: nowrap; }
+.steps .d { grid-column: 1 / -1; font-size: 1rem; line-height: 1.4; color: var(--muted); }
+
+.sos-call {
+  display: flex; align-items: center; justify-content: center; gap: .7rem;
+  min-height: 4rem; margin: 0 0 1.25rem; border-radius: 999px;
+  background: var(--red); color: #fff; text-decoration: none;
+  font: 700 1.45rem/1 var(--sans);
+  box-shadow: 0 2px 0 #9e1d14;
+}
+.sos-call svg { width: 1.5rem; height: 1.5rem; }
+.nav a.nav-sos { background: var(--red); border-color: var(--red); color: #fff; }
+
+footer {
+  margin-top: 1.5rem; padding: 2.5rem var(--pad) calc(2.5rem + env(safe-area-inset-bottom));
+  background: var(--ink); color: #f1ede4; text-align: center;
+}
+footer p { margin: .25rem 0; font-size: 1rem; }
+footer .marks { display: flex; justify-content: center; gap: .6rem; margin-bottom: 1rem; }
+footer .marks .mk { box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
+footer .title { font-size: 1.25rem; font-weight: 700; }
+footer .small { font: 500 .875rem/1.4 var(--sans); color: #c9c3b6; margin-top: 1rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/torrent-cascada.webp" width="900" height="1350"
+       alt="Escales de fusta al Torrent dels Abadals, al costat d'un salt d'aigua" fetchpriority="high">
+  <div class="hero__text">
+    <p class="eyebrow">Castellbell i el Vilar</p>
+    <h1>Les Rutes Joan Frontera</h1>
+    <p class="hero__tag">Paisatge, Història, Aventura</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seccions">
+  <a href="#torrent"><span class="mk" aria-hidden="true"></span>Torrent</a>
+  <a href="#ferrada"><span class="mk mk--vermell" aria-hidden="true"></span>Via Ferrada</a>
+  <a href="#historia">Història</a>
+  <a href="#menjar">On menjar</a>
+  <a href="#emergencies" class="nav-sos">112</a>
+</nav>
+
+<main>
+
+  <section id="inici" aria-label="Presentació">
+    <div class="wrap">
+      <p class="lead">Les <strong>Rutes Joan Frontera</strong> són dos recorreguts als entorns del Barri Burés de Castellbell i el Vilar.</p>
+
+      <div class="routes">
+        <a class="route" href="#torrent">
+          <span class="mk mk--lg" aria-hidden="true"></span>
+          <span class="route__name">El Torrent dels Abadals</span>
+          <span class="route__meta">Marques groc i negre</span>
+          <span class="route__go" aria-hidden="true">›</span>
+        </a>
+        <a class="route" href="#ferrada">
+          <span class="mk mk--vermell mk--lg" aria-hidden="true"></span>
+          <span class="route__name">La Via Ferrada del Turó del Marquès</span>
+          <span class="route__meta">Marques vermell i negre</span>
+          <span class="route__go" aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <div class="box">
+        <h3>Punt de sortida</h3>
+        <p>Les dues rutes surten del <strong>Barri Burés</strong>. Es pot aparcar a la plaça Lluís Companys.</p>
+        <a class="maplink" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.639416,1.857246" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Com arribar-hi
+        </a>
+        <p><strong>En tren:</strong> estació de Castellbell i el Vilar (FGC, línia R5), al costat del Pont Vell. No la confonguis amb Castellbell i el Vilar–Monistrol (Renfe, R4), que és a més de 2 km.</p>
+      </div>
+
+      <h3 style="margin-top:2rem">Per què es diuen així</h3>
+      <p>Se les anomena <strong>Rutes Joan Frontera</strong> perquè ha estat el Joan qui, amb els seus propis mitjans, les ha obert, preparat, equipat i finançat.</p>
+      <p>El <strong>Joan Frontera</strong> ha escalat els cims de les serralades més altes del planeta (Himàlaia, Andes, Alps, Atles, Pirineus, Montserrat, etc.) i, un cop retirat de l’escalada d’alta complexitat, ha fet aquesta contribució al poble de Castellbell i el Vilar i a tots els amants de l’aire lliure perquè puguin gaudir de paisatge i aventura.</p>
+    </div>
+  </section>
+
+  <section id="torrent">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mk" aria-hidden="true"></span>Ruta</p>
+      <h2>Ruta del Torrent dels Abadals</h2>
+
+      <figure class="photo" style="margin-top:0">
+        <img src="img/torrent-escala.webp" width="900" height="1350" loading="lazy"
+             alt="Excursionistes pujant una escala de fusta entre roques al Torrent dels Abadals">
+      </figure>
+
+      <dl class="stats">
+        <div><dt>distància</dt><dd>4,3 km</dd></div>
+        <div><dt>desnivell</dt><dd>+210 m</dd></div>
+        <div><dt>temps</dt><dd>2 h 30</dd></div>
+      </dl>
+      <p class="source">Tram Llarg, circular: anada pel Torrent i tornada pel Pont Vell. Xifres aproximades.</p>
+
+      <p>Després del Pont Vell, la ruta discorre de forma plàcida pel costat del riu, però un cop es creua el túnel per sota la <span style="white-space:nowrap">C-55</span> i la via del tren, comença el tram més feréstec —<em>el Torrent</em>— que, per fer-lo més accessible, s’ha equipat amb cordes, cables d’acer i escales.</p>
+
+      <div class="trams">
+        <div class="tram">
+          <h3>Tram Curt</h3>
+          <p>Acaba a la cinglera de roques del capdamunt del Torrent.</p>
+        </div>
+        <div class="tram">
+          <h3>Tram Llarg</h3>
+          <p>Finalitza al peu de la senyera que hi ha al cim del Turó del Marquès, des d’on es gaudeixen unes vistes espectaculars.</p>
+        </div>
+      </div>
+
+      <div class="sign">
+        <span class="mk mk--lg" aria-hidden="true"></span>
+        <p>Tota la ruta està senyalitzada amb marques de color <strong>groc i negre</strong>.</p>
+      </div>
+
+      <h3>El recorregut, pas a pas</h3>
+      <ol class="steps">
+        <li><b>Aparcament del Barri Burés</b><span class="km">0 km</span><span class="d">Sortida.</span></li>
+        <li><b>Pont Vell</b><span class="d">Creuem el Llobregat i seguim el camí del riu.</span></li>
+        <li><b>Túnel</b><span class="d">Per sota la <span style="white-space:nowrap">C-55</span> i la via del tren. Cal llanterna.</span></li>
+        <li><b>Saltant dels Tres Enllosats</b><span class="d">Primer tram equipat.</span></li>
+        <li><b>Pont del Solell</b><span class="km">1,3 km</span></li>
+        <li><b>Les Botes d’en Joan</b><span class="d">Escales, ganxos i corda.</span></li>
+        <li><b>Saltant de la Madrona</b><span class="km">1,7 km</span></li>
+        <li><b>Salt del Senglar</b><span class="km">1,9 km</span></li>
+        <li><b>Pas de la Guineu</b><span class="km">2,2 km</span><span class="d">Pas curt amb cadenes, una mica exposat.</span></li>
+        <li class="top"><b>Turó del Marquès</b><span class="km">3,3 km</span><span class="d">Cim amb la senyera i vistes espectaculars.</span></li>
+        <li><b>La Fassina</b><span class="km">3,9 km</span></li>
+        <li><b>Pont Vell</b><span class="km">4,1 km</span><span class="d">I tornada al Barri Burés.</span></li>
+      </ol>
+
+      <a class="maplink" href="https://www.wikiloc.com/hiking-trails/castellbell-i-el-vilar-torrent-equipat-dels-abadals-turo-del-marques-pont-vell-158022874" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+        Mapa i track a Wikiloc
+      </a>
+      <p class="source">Distàncies i track d’un recorregut enregistrat per ROSER68 a Wikiloc.</p>
+
+      <div class="box">
+        <h3>Abans de sortir</h3>
+        <ul class="notes">
+          <li>Porta <strong>frontal o llanterna</strong> per passar el túnel.</li>
+          <li>No hi vagis si ha plogut: és zona inundable i la roca rellisca.</li>
+          <li>Hi ha passos una mica exposats: compte si tens vertigen.</li>
+          <li>Amb nens, només si són grans i amb molta precaució.</li>
+          <li>No és apte per a gossos, pels trams equipats.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="ferrada">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mk mk--vermell" aria-hidden="true"></span>Via ferrada</p>
+      <h2>Via Ferrada del Turó del Marquès</h2>
+
+      <figure class="photo" style="margin-top:0">
+        <img src="img/ferrada-paret.webp" width="1200" height="675" loading="lazy"
+             alt="Dues persones a la paret de roca de la Via Ferrada del Turó del Marquès">
+      </figure>
+
+      <dl class="stats">
+        <div><dt>d’instal·lació</dt><dd>+200 m</dd></div>
+        <div><dt>trams</dt><dd>3</dd></div>
+        <div><dt>dificultat</dt><dd>K3–K5</dd></div>
+      </dl>
+
+      <h3>Què hi trobaràs</h3>
+      <ul class="features">
+        <li><b>3</b> passos ferrats</li>
+        <li><b>3</b> ràpels</li>
+        <li><b>1</b> pont tibetà</li>
+        <li><b>1</b> escala de gat pendular</li>
+      </ul>
+
+      <div class="gear">
+        <h3>Cal anar equipat amb</h3>
+        <ul>
+          <li>Casc</li>
+          <li>Talabard (arnès)</li>
+          <li>Kit de ferrada</li>
+          <li>Baga per a mosquetó</li>
+        </ul>
+      </div>
+
+      <div class="strip" aria-label="Fotos de la via ferrada">
+        <img src="img/ferrada-rapel.webp" width="1200" height="800" loading="lazy"
+             alt="Escaladora fent un ràpel sota una gran roca">
+        <img src="img/ferrada-montserrat.webp" width="1200" height="675" loading="lazy"
+             alt="Escalador en una cornisa de la via ferrada, amb Montserrat al fons">
+      </div>
+      <p class="strip-hint">Llisca per veure més fotos ›</p>
+
+      <h3>Com s’hi arriba</h3>
+      <p>Des de l’aparcament del Barri Burés, on hi ha el plafó informatiu de la via ferrada, l’aproximació segueix el <em>Camí de Sant Cristòfol i Montserrat</em>.</p>
+      <p>En tren, des de l’estació FGC de Castellbell i el Vilar, hi ha uns 25 minuts a peu fins a l’inici de la via.</p>
+
+      <div class="sign">
+        <span class="mk mk--vermell mk--lg" aria-hidden="true"></span>
+        <p>El camí per arribar-hi està senyalitzat amb marques de color <strong>vermell i negre</strong>.</p>
+      </div>
+
+      <div class="box">
+        <h3>Seguretat a la via ferrada</h3>
+        <ul class="notes">
+          <li>Cal <strong>experiència</strong> en vies ferrades. Si no en tens, ves-hi amb un guia titulat.</li>
+          <li>Ves sempre ancorat al cable de vida amb els <strong>dos mosquetons</strong>.</li>
+          <li>Només una persona per tram de cable, entre dos ancoratges.</li>
+          <li>Fes servir material homologat i revisa’l abans de començar.</li>
+          <li>No hi vagis amb risc de tempesta: el cable atrau els llamps. Amb la roca mullada, rellisca.</li>
+          <li>Porta aigua i el mòbil carregat, i avisa algú de la ruta que fas.</li>
+          <li>En cas d’emergència, truca al <a href="tel:112">112</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="wrap">
+      <p class="eyebrow">Història</p>
+
+      <article class="history">
+        <h2>El Pont Vell de Castellbell i el Vilar</h2>
+        <figure class="photo" style="margin-top:0">
+          <img src="img/pont-vell.webp" width="1200" height="675" loading="lazy"
+               alt="El Pont Vell de pedra sobre el Llobregat, amb Montserrat al fons">
+        </figure>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=41.64005,1.856788" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Obrir al mapa
+        </a>
+        <p>L’any 1452, Bernat Sarroca, senyor de Castellbell, va fer construir el Pont Vell sobre el riu Llobregat, i va deixar escrit en el seu testament que els veïns de Castellbell no pagarien pontatge per travessar-lo.</p>
+        <p>El pont es va inaugurar l’any 1456 i el seu constructor va ser el manresà Jaume Provensal. En aquell temps el pont va costar 1.171 lliures, 18 sous i 6 diners.</p>
+        <p class="note">(1 lliura = 20 sous = 240 diners)</p>
+        <p>El pont està fet amb pedra i morter de calç. Té 4 arcs i el central té una llum de 30 metres. En el seu punt més alt, el pont s’eleva 18 metres sobre el nivell del riu.</p>
+        <blockquote>El Pont Vell de Castellbell és una de les obres més importants de l’enginyeria gòtica civil de Catalunya.</blockquote>
+      </article>
+
+      <article class="history">
+        <h2>El Barri Burés</h2>
+        <p>El Barri Burés va néixer el 1874, quan un emprenedor va construir-hi una gran fàbrica tèxtil que aprofitava l’aigua del Llobregat per generar energia per a les seves màquines.</p>
+        <p>Tanmateix, per fer funcionar la fàbrica calien obrers, però, en aquella època, la població vivia dispersa en masies aïllades i a les rodalies n’hi havia molt poques. Per tal d’atraure treballadors, l’emprenedor va crear una <em>«colònia»</em> al voltant de la fàbrica, edificant tot un poble on els habitatges, botigues, dispensari mèdic, teatre, capella, escoles, forn de pa, cafeteria, etc. pertanyien a l’empresa, però estaven al servei dels treballadors.</p>
+        <p>L’any 1991 la fàbrica va tancar i tots els habitatges i les altres edificacions es van vendre.</p>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Barri+Bur%C3%A9s+Castellbell+i+el+Vilar" target="_blank" rel="noopener" style="margin-top:.25rem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Obrir al mapa
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section id="menjar">
+    <div class="wrap">
+      <p class="eyebrow">On menjar</p>
+      <h2>Cafè Burés</h2>
+      <p class="lead" style="margin-top:-.4rem">Dinars i esmorzars</p>
+      <div class="eat">
+        <img src="img/cafe-bures.webp" width="591" height="992" loading="lazy" alt="Façana del Cafè Burés">
+        <img src="img/plat-1.webp" width="700" height="433" loading="lazy" alt="Plat de costelles de xai amb patates">
+        <img src="img/plat-2.webp" width="518" height="352" loading="lazy" alt="Plat d'ous ferrats amb botifarres i patates">
+      </div>
+      <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A8+Bur%C3%A9s+Castellbell+i+el+Vilar" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Obrir al mapa
+      </a>
+    </div>
+  </section>
+
+  <section id="emergencies">
+    <div class="wrap">
+      <p class="eyebrow">Seguretat</p>
+      <h2>Emergències</h2>
+      <a class="sos-call" href="tel:112"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Trucar al 112</a>
+      <ul class="notes">
+        <li>Digues on ets (quina ruta i el darrer punt que has passat), què ha passat i quantes persones sou.</li>
+        <li>Tingues la ubicació del mòbil activada: ajuda a trobar-te.</li>
+        <li>El 112 pot fer servir la xarxa de qualsevol companyia, no només la teva.</li>
+      </ul>
+      <p class="source" style="margin-top:1.25rem">Les rutes es fan sota la responsabilitat de cadascú. Abans de sortir, consulta la previsió del temps.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="marks" aria-hidden="true"><span class="mk mk--lg"></span><span class="mk mk--vermell mk--lg"></span></div>
+  <p class="title">Les Rutes Joan Frontera</p>
+  <p>Castellbell i el Vilar</p>
+  <p style="margin-top:1rem;font-style:italic">Pere Prat Puig · 2025</p>
+  <p class="small" id="offline" hidden>Un cop oberta, aquesta guia es pot consultar sense cobertura.</p>
+</footer>
+
+<script>
+// Offline: keep the guide on the phone after the first visit
+if ('serviceWorker' in navigator) {
+  addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').then(function () {
+      document.getElementById('offline').hidden = false;
+    }).catch(function () {});
+  });
+}
+
+// Highlight the section you are reading in the top bar
+(function () {
+  var nav = document.querySelector('.nav');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + e.target.id;
+        if (on) {
+          a.setAttribute('aria-current', 'true');
+          nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+        } else {
+          a.removeAttribute('aria-current');
+        }
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>
