@@ -229,13 +229,36 @@
     redraw();
   });
 
-  function save() {
-    if (!state.blob) return;
+  // Where a plain download ends up depends on the phone: on iPhone it goes to
+  // the Files app (not Photos); on Android to the Download folder, which the
+  // gallery also shows. So iPhone saves through the share menu ("Save Image").
+  var UA = navigator.userAgent;
+  var IOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var ANDROID = /Android/.test(UA);
+  var saved = document.getElementById('pc-saved');
+
+  function postcardFile() { return new File([state.blob], FILE_NAME, { type: 'image/jpeg' }); }
+
+  function download() {
     var url = URL.createObjectURL(state.blob);
     var a = document.createElement('a');
     a.href = url; a.download = FILE_NAME;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    saved.textContent = IOS ? "Postal desada a l'app Fitxers, a la carpeta de baixades."
+      : ANDROID ? 'Postal desada a la carpeta de baixades (Download). També la trobaràs a la galeria.'
+      : 'Postal desada a la carpeta de baixades.';
+    saved.hidden = false;
+  }
+
+  function save() {
+    if (!state.blob) return;
+    if (IOS && canShareFiles) {
+      navigator.share({ files: [postcardFile()] })
+        .catch(function (e) { if (e && e.name !== 'AbortError') download(); });
+    } else {
+      download();
+    }
   }
 
   // Share the image straight to WhatsApp, email... where the phone allows it
@@ -250,10 +273,13 @@
     shareBtn.hidden = false;
     shareBtn.addEventListener('click', function () {
       if (!state.blob) return;
-      var file = new File([state.blob], FILE_NAME, { type: 'image/jpeg' });
-      navigator.share({ files: [file], title: 'Postal de Les Rutes Joan Frontera', text: SHARE_TEXT })
-        .catch(function (e) { if (e && e.name !== 'AbortError') save(); });
+      navigator.share({ files: [postcardFile()], title: 'Postal de Les Rutes Joan Frontera', text: SHARE_TEXT })
+        .catch(function (e) { if (e && e.name !== 'AbortError') download(); });
     });
+    if (IOS) {
+      hint.textContent = "Per tenir-la a Fotos: toca «Desa la postal» i, al menú que s'obre, tria desar la imatge.";
+      hint.hidden = false;
+    }
   } else {
     saveBtn.classList.add('btn--main');
     hint.hidden = false;
