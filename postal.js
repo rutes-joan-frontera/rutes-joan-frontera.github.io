@@ -20,7 +20,8 @@
   var SITE = 'https://rutes-joan-frontera.github.io/';
   // Travels with the photo: a caption in WhatsApp, the body of an email. The link
   // goes inside the text (not as a separate url) because that is what most apps keep.
-  var SHARE_TEXT = 'Una postal des de Les Rutes Joan Frontera.\nObre la guia: ' + SITE;
+  // One paragraph, short enough to take 3 lines under the photo in WhatsApp.
+  var SHARE_TEXT = 'Una postal de Les Rutes Joan Frontera. Visita: ' + SITE;
 
   var section = document.getElementById('postal');
   var msg = document.getElementById('pc-msg');
