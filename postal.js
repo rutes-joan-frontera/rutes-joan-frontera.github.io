@@ -17,7 +17,10 @@
   var MONTHS = ['GEN', 'FEB', 'MARÇ', 'ABR', 'MAIG', 'JUNY', 'JUL', 'AG', 'SET', 'OCT', 'NOV', 'DES'];
   var DEFAULT_MSG = 'Records des de Castellbell i el Vilar!';
   var FILE_NAME = 'postal-rutes-joan-frontera.jpg';
-  var SHARE_TEXT = 'Una postal des de Les Rutes Joan Frontera · https://rutes-joan-frontera.github.io/';
+  var SITE = 'https://rutes-joan-frontera.github.io/';
+  // Travels with the photo: a caption in WhatsApp, the body of an email. The link
+  // goes inside the text (not as a separate url) because that is what most apps keep.
+  var SHARE_TEXT = 'Una postal des de Les Rutes Joan Frontera.\nObre la guia: ' + SITE;
 
   var section = document.getElementById('postal');
   var msg = document.getElementById('pc-msg');
@@ -256,6 +259,30 @@
     hint.hidden = false;
   }
   saveBtn.addEventListener('click', save);
+
+  // Copy the guide's link, to paste next to the photo (some apps drop the shared text)
+  var copyBtn = document.getElementById('pc-copy');
+  var copyLabel = document.getElementById('pc-copy-label');
+  var copyText = copyLabel.textContent, copyTimer;
+  function copied() {
+    copyLabel.textContent = 'Enllaç copiat';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { copyLabel.textContent = copyText; }, 2500);
+  }
+  function copyOld() {
+    var t = document.createElement('textarea');
+    t.value = SITE; t.setAttribute('readonly', '');
+    t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    t.remove();
+    if (ok) copied(); else window.prompt("Copia l'enllaç:", SITE);
+  }
+  copyBtn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SITE).then(copied, copyOld);
+    else copyOld();
+  });
 
   // Start drawing only when the section comes close, to keep the page light
   function start() {
