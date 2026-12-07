@@ -20,6 +20,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Rutes Frontera">
 <link rel="preload" as="image" href="img/torrent-cascada.webp" fetchpriority="high">
 <style>
 :root {
@@ -263,6 +264,15 @@ blockquote {
 .box p:last-child { margin-bottom: 0; }
 .box .maplink { margin: .1rem 0 1rem; }
 .source { font: 500 .875rem/1.45 var(--sans); color: var(--muted); margin: -.6rem 0 1.5rem; }
+
+#instal { padding-top: 1.75rem; }
+#instal .box { margin-top: 0; }
+.install__head { display: flex; align-items: center; gap: .85rem; margin: 0 0 .7rem; }
+.install__head img { width: 3rem; height: 3rem; border-radius: 22%; flex: none; }
+.install__head h3 { margin: 0; }
+.install .btn { margin: 1rem 0 .1rem; }
+.install .ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+.install #inst-no { color: var(--muted); font-weight: 500; margin: .4rem 0 -.4rem; }
 
 .notes { list-style: none; margin: 0; padding: 0; }
 .notes li { position: relative; padding: .6rem 0 .6rem 2.1rem; font-size: 1.0625rem; line-height: 1.45; }
@@ -695,6 +705,25 @@ footer .free { font: 500 .875rem/1.45 var(--sans); color: #e7e1d4; max-width: 19
     </div>
   </section>
 
+  <section id="instal" hidden aria-labelledby="instal-t">
+    <div class="wrap">
+      <div class="box install">
+        <div class="install__head">
+          <img src="img/icon-192.png" width="48" height="48" alt="">
+          <h3 id="instal-t">Tingues la guia sempre a mà</h3>
+        </div>
+        <p>Instal·la-la al mòbil: tindràs la icona a la pantalla d'inici i s'obrirà com una app, també sense cobertura.</p>
+        <p id="inst-ios" hidden>Toca el botó <b>Comparteix</b> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg> del navegador (si no el veus, és dins del menú <b>···</b>) i tria <b>«Afegeix a la pantalla d'inici»</b>.</p>
+        <p id="inst-android" hidden>Obre el menú <b>⋮</b> del navegador i tria <b>«Instal·la l'aplicació»</b> o <b>«Afegeix a la pantalla d'inici»</b>.</p>
+        <button type="button" class="btn btn--main" id="inst-btn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>
+          Instal·la la guia
+        </button>
+        <button type="button" class="linkbtn" id="inst-no">Ara no</button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -704,7 +733,7 @@ footer .free { font: 500 .875rem/1.45 var(--sans); color: #e7e1d4; max-width: 19
   <p style="margin-top:1rem;font-style:italic">Pere Prat Puig · 2025</p>
   <p class="free">Aquesta guia és gratuïta: mai et demanarà diners ni dades personals.</p>
   <p class="small" id="offline" hidden>Un cop oberta, aquesta guia es pot consultar sense cobertura.</p>
-  <p class="version"><span>Versió 12</span> · <span>4 de desembre de 2026</span></p>
+  <p class="version"><span>Versió 13</span> · <span>7 de desembre de 2026</span></p>
 </footer>
 
 <script>
@@ -716,6 +745,46 @@ if ('serviceWorker' in navigator) {
     }).catch(function () {});
   });
 }
+
+// "Instal·la la guia": shown on phones until the guide is installed or dismissed.
+// Android (Chrome, Edge, Samsung) offers its own install window; iPhone has no
+// such window, so it gets the two steps of the share menu instead.
+(function () {
+  var box = document.getElementById('instal');
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var UA = navigator.userAgent;
+  var ANDROID = /Android/.test(UA);
+  var IOS = !ANDROID && (/iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  var dismissed = false;
+  try { dismissed = localStorage.getItem('rutes-instal') === 'no'; } catch (e) {}
+  if (!box || standalone || dismissed || !(IOS || ANDROID)) return;
+
+  var btn = document.getElementById('inst-btn');
+  var how = document.getElementById(IOS ? 'inst-ios' : 'inst-android');
+  var offer = null;
+  box.hidden = false;
+  how.hidden = false;
+
+  addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    offer = e;
+    btn.hidden = false;
+    how.hidden = true;
+  });
+  btn.addEventListener('click', function () {
+    if (!offer) return;
+    offer.prompt();
+    offer.userChoice.then(function (r) { if (r && r.outcome === 'accepted') box.hidden = true; });
+    offer = null;
+    btn.hidden = true;
+    how.hidden = false;
+  });
+  addEventListener('appinstalled', function () { box.hidden = true; });
+  document.getElementById('inst-no').addEventListener('click', function () {
+    box.hidden = true;
+    try { localStorage.setItem('rutes-instal', 'no'); } catch (e) {}
+  });
+})();
 
 // Highlight the section you are reading in the top bar
 (function () {
@@ -736,7 +805,7 @@ if ('serviceWorker' in navigator) {
       });
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+  document.querySelectorAll('main section:not(#instal)').forEach(function (s) { io.observe(s); });
 })();
 </script>
 <script src="postal.js" defer></script>

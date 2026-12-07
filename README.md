@@ -10,6 +10,6 @@ Web: https://rutes-joan-frontera.github.io/
 - `postal.js` – «Envia una postal»: fa la postal al mòbil, sense pujar res enlloc
 - `sw.js` – guarda la guia al mòbil perquè funcioni sense cobertura.
   Quan canviïs el contingut, puja la versió a dos llocs: `VERSION` a `sw.js`
-  (rutes-v12 → rutes-v13) i la línia «Versió» al peu de `index.html`.
+  (rutes-v13 → rutes-v14) i la línia «Versió» al peu de `index.html`.
 
 Basada en el fulletó de Pere Prat Puig (2025).
