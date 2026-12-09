@@ -115,6 +115,9 @@ h2 { font-size: clamp(1.85rem, 7.5vw, 2.4rem); margin-bottom: 1.1rem; }
   border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer;
 }
 .btn--main { background: var(--ink); color: #fff; }
+.steps { padding-left: 1.4rem; margin: 0 0 1.25rem; }
+.steps li { margin: .35rem 0; }
+kbd { font: 600 .85em/1 var(--sans); padding: .15em .4em; border: 1px solid #cfc6b4; border-bottom-width: 2px; border-radius: 5px; background: #fff; }
 .btn[hidden] { display: none; }
 .linkbtn { display: block; margin: .5rem auto 0; padding: .5rem; font: 500 .9375rem/1.2 var(--sans); color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .status { font: 600 .9375rem/1.4 var(--sans); color: var(--accent); text-align: center; min-height: 1.4em; margin: 0 0 .5rem; }
@@ -138,7 +141,7 @@ footer a { color: #f1ede4; }
 </head>
 <body>
 
-<div class="draft"><b>ESBORRANY</b> · Joan, aquesta pàgina encara no és pública. Contesta les caixes grogues, també quan es va fer cada foto, i al final envia les respostes.</div>
+<div class="draft"><b>ESBORRANY</b> · Joan, aquesta pàgina encara no és pública. Contesta les caixes grogues, també quan es va fer cada foto. Al final de tot hi ha com enviar les respostes.</div>
 
 <header class="hero">
   <a class="back" href="../">← La guia de les rutes</a>
@@ -392,12 +395,17 @@ footer a { color: #f1ede4; }
     <div class="wrap">
       <p class="eyebrow">Respostes</p>
       <h2>Les teves respostes</h2>
-      <p>Es desen soles en aquest mòbil mentre escrius, i pots tornar-hi més tard. Quan acabis, toca «Envia les respostes» i tria WhatsApp o correu per fer-les arribar a qui t'ha passat l'enllaç.</p>
+      <p>Es desen soles en aquest ordinador mentre escrius: pots tancar la pàgina i continuar un altre dia, sempre que l'obris amb el mateix navegador. Quan acabis:</p>
+      <ol class="steps">
+        <li>Fes clic a <b>«Copia les respostes»</b>.</li>
+        <li>Obre un correu nou per a qui t'ha passat l'enllaç.</li>
+        <li>Enganxa-hi les respostes amb <kbd>Cmd</kbd>+<kbd>V</kbd> (Mac) o <kbd>Ctrl</kbd>+<kbd>V</kbd> (Windows) i envia el correu.</li>
+      </ol>
       <div class="answers">
         <pre id="summary"></pre>
         <p class="status" id="status" role="status"></p>
-        <button type="button" class="btn btn--main" id="a-share" hidden>Envia les respostes</button>
         <button type="button" class="btn btn--main" id="a-copy">Copia les respostes</button>
+        <button type="button" class="btn" id="a-share" hidden>Envia-les directament</button>
         <button type="button" class="btn" id="a-save">Desa-les en un fitxer</button>
         <button type="button" class="linkbtn" id="a-reset">Esborra totes les respostes</button>
       </div>
@@ -478,7 +486,8 @@ footer a { color: #f1ede4; }
   update();
 
   var status = document.getElementById('status'), timer;
-  function say(msg) { status.textContent = msg; clearTimeout(timer); timer = setTimeout(function () { status.textContent = ''; }, 3000); }
+  function say(msg, ms) { status.textContent = msg; clearTimeout(timer); timer = setTimeout(function () { status.textContent = ''; }, ms || 3000); }
+  var COPIED = 'Copiades! Ara enganxa-les en un correu amb Cmd+V o Ctrl+V.';
 
   document.getElementById('a-copy').addEventListener('click', function () {
     var text = summary();
@@ -486,16 +495,15 @@ footer a { color: #f1ede4; }
       var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
       document.body.appendChild(t); t.select();
       var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-      t.remove(); say(ok ? 'Respostes copiades' : 'No s\'han pogut copiar: fes servir «Desa-les en un fitxer»');
+      t.remove(); say(ok ? COPIED : 'No s\'han pogut copiar: fes servir «Desa-les en un fitxer»', 10000);
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say('Respostes copiades'); }, old);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(COPIED, 10000); }, old);
     else old();
   });
 
   var share = document.getElementById('a-share');
   if (navigator.share) {
     share.hidden = false;
-    document.getElementById('a-copy').classList.remove('btn--main');
     share.addEventListener('click', function () {
       navigator.share({ title: 'Respostes: expedicions del Joan Frontera', text: summary() }).catch(function () {});
     });
@@ -506,7 +514,7 @@ footer a { color: #f1ede4; }
     var a = document.createElement('a'); a.href = url; a.download = 'respostes-expedicions-joan-frontera.txt';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-    say('Fitxer desat a la carpeta de baixades');
+    say('Fitxer desat a la carpeta de baixades: el pots adjuntar a un correu.', 10000);
   });
 
   document.getElementById('a-reset').addEventListener('click', function () {
