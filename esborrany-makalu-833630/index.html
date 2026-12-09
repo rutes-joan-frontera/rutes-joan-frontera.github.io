@@ -50,16 +50,6 @@ p { margin: 0 0 1em; }
   font: 600 .9rem/1 var(--sans); color: #fff; text-decoration: none;
   background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
 }
-.hero--plain { height: auto; min-height: 0; max-height: none; background: linear-gradient(160deg, #0b3d91, #1c1a17 70%); padding: 5.5rem 0 0; }
-.hero--plain::after { display: none; }
-.hero--plain .hero__text { position: static; }
-.hero--plain .ph { margin: 0 var(--pad) 1.25rem; color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.06); }
-.ph {
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  min-height: 9rem; padding: 1rem 1.25rem; margin: 0 0 .25rem;
-  font: 500 .9375rem/1.45 var(--sans); color: var(--muted);
-  border: 2px dashed #cfc6b4; border-radius: var(--radius); background: #f3efe6;
-}
 .hero__text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 var(--pad) 2rem; max-width: 40rem; margin: 0 auto; }
 .hero .eyebrow { color: rgba(255,255,255,.92); }
 .hero h1 { font-size: clamp(2.3rem, 10vw, 3.8rem); text-shadow: 0 1px 12px rgba(0,0,0,.35); }
@@ -105,12 +95,16 @@ h2 { font-size: clamp(1.85rem, 7.5vw, 2.4rem); margin-bottom: 1.1rem; }
 }
 .opt input { width: 1.2rem; height: 1.2rem; margin: .1rem 0 0; flex: none; accent-color: var(--accent); }
 .opt:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.q textarea {
+.q textarea, .q input[type=text] {
   display: block; width: 100%; min-height: 4.5rem; margin: .5rem 0 0; padding: .65rem .75rem;
   font: 400 1rem/1.45 var(--sans); color: var(--ink);
   background: #fff; border: 1px solid #cfc6b4; border-radius: 10px; resize: vertical;
 }
-.q textarea:focus, .opt:focus-within { outline: 3px solid rgba(45,90,59,.35); outline-offset: 1px; }
+.q input[type=text] { min-height: 0; }
+.q textarea:focus, .q input[type=text]:focus, .opt:focus-within { outline: 3px solid rgba(45,90,59,.35); outline-offset: 1px; }
+
+.q__flabel { display: block; margin: .8rem 0 0; font: 700 .9375rem/1.4 var(--sans); }
+.q__flabel input { margin-top: .35rem !important; font-weight: 400; }
 
 /* Answers summary */
 .answers { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.1rem 1.2rem; font-family: var(--sans); }
@@ -144,11 +138,11 @@ footer a { color: #f1ede4; }
 </head>
 <body>
 
-<div class="draft"><b>ESBORRANY</b> · Joan, aquesta pàgina encara no és pública. Contesta les caixes grogues i, al final, envia les respostes.</div>
+<div class="draft"><b>ESBORRANY</b> · Joan, aquesta pàgina encara no és pública. Contesta les caixes grogues, també quan es va fer cada foto, i al final envia les respostes.</div>
 
-<header class="hero hero--plain">
+<header class="hero">
   <a class="back" href="../">← La guia de les rutes</a>
-  <div class="wrap"><div class="ph">Aquí hi anirà la foto del Makalú del document (la muntanya nevada sota un cel blau). No la posem en línia fins que en sapiguem l'origen: pregunta 1.</div></div>
+  <img src="img/makalu.webp" width="1600" height="1200" alt="El Makalú, una piràmide de roca i neu sota un cel blau intens" fetchpriority="high">
   <div class="hero__text">
     <p class="eyebrow">1976 · Makalú · 8.485 m</p>
     <h1>Les expedicions del Joan Frontera</h1>
@@ -160,14 +154,10 @@ footer a { color: #f1ede4; }
   <section id="expedicio">
     <div class="wrap">
 
-      <div class="q" id="q-foto-makalu" data-label="Foto del Makalú: d'on surt?">
+      <div class="q q--date" id="q-data-makalu" data-label="Data de la foto del Makalú">
         <p class="q__label"></p>
-        <p class="q__ask">La foto del Makalú del document (la muntanya nevada sota un cel blau): d'on surt?</p>
-        <p class="q__info">Sembla una foto recent i de molta qualitat (4320 × 3240), potser d'internet. Per publicar-la cal saber qui l'ha feta i amb quina llicència, o fer servir una foto de l'expedició.</p>
-        <label class="opt"><input type="radio" name="q-foto-makalu" value="És de l'arxiu del Joan o de l'expedició"> És de l'arxiu del Joan o de l'expedició</label>
-        <label class="opt"><input type="radio" name="q-foto-makalu" value="És d'internet: poso l'enllaç o l'autor a sota"> És d'internet: poso l'enllaç o l'autor a sota</label>
-        <label class="opt"><input type="radio" name="q-foto-makalu" value="No ho sé: posa-hi una foto de l'expedició"> No ho sé: posa-hi una foto de l'expedició</label>
-        <textarea aria-label="Detalls sobre la foto del Makalú" placeholder="Autor, enllaç o altres detalls"></textarea>
+        <p class="q__ask">La foto del Makalú de dalt de tot: quan es va fer?</p>
+        <input type="text" autocomplete="off" aria-label="Data de la foto del Makalú" placeholder="Ex.: maig 1976, o el dia exacte">
       </div>
 
       <p class="eyebrow">L'expedició</p>
@@ -235,23 +225,20 @@ footer a { color: #f1ede4; }
       <h2>En camió fins a Katmandú</h2>
 
       <figure class="photo">
-        <div class="ph">Aquí hi anirà el mapa del recorregut, de Barcelona a Katmandú. No el posem en línia fins que en sapiguem l'origen: pregunta 6.</div>
+        <img src="img/ruta.webp" width="1600" height="492" loading="lazy" alt="Mapa del recorregut per carretera des de Barcelona, a través d'Europa i Àsia, fins a Katmandú i el Makalú">
         <figcaption>El recorregut de l'expedició fins al Makalú.</figcaption>
       </figure>
 
-      <div class="q" id="q-mapa" data-label="Mapa del recorregut: d'on surt?">
-        <p class="q__label"></p>
-        <p class="q__ask">El mapa del recorregut: d'on surt?</p>
-        <p class="q__info">És una captura de pantalla d'un mapa. Si no en sabem l'origen, en puc dibuixar un de nou, senzill i nostre.</p>
-        <label class="opt"><input type="radio" name="q-mapa" value="El vam fer nosaltres / en sabem l'origen (a sota)"> El vam fer nosaltres o en sabem l'origen (a sota)</label>
-        <label class="opt"><input type="radio" name="q-mapa" value="Dibuixa'n un de nou"> Dibuixa'n un de nou</label>
-        <textarea aria-label="Detalls sobre el mapa" placeholder="Origen del mapa, o ciutats per on vau passar"></textarea>
-      </div>
 
       <figure class="photo">
         <img src="img/pegaso.webp" width="1200" height="699" loading="lazy" alt="El camió Pegaso Comet de Comercial Morros, amb el material de l'expedició al davant">
         <figcaption>El camió Pegaso Comet que Comercial Morros ens va facilitar per fer l'expedició.</figcaption>
       </figure>
+      <div class="q q--date" id="q-data-pegaso" data-label="Data de la foto del camió Pegaso">
+        <p class="q__label"></p>
+        <p class="q__ask">La foto del camió: quan es va fer?</p>
+        <input type="text" autocomplete="off" aria-label="Data de la foto del camió Pegaso" placeholder="Ex.: maig 1976, o el dia exacte">
+      </div>
       <p>Amb el Pegaso Comet vam arribar fins a Katmandú. Vam condicionar la caixa del camió per portar totes les nostres pertinences i tot el material d'escalada a la part baixa; a sobre hi havia una plataforma practicable on fèiem vida la resta, els que no conduíem. Allà dormíem i menjàvem.</p>
 
       <figure class="photo">
@@ -259,11 +246,14 @@ footer a { color: #f1ede4; }
         <figcaption>[Peu de foto pendent]</figcaption>
       </figure>
 
-      <div class="q" id="q-foto-bn" data-label="Foto en blanc i negre: què hi passa?">
+      <div class="q" id="q-foto-bn" data-label="Foto en blanc i negre: què hi passa, on i quan?">
         <p class="q__label"></p>
-        <p class="q__ask">La foto en blanc i negre: què hi passa i on és?</p>
+        <p class="q__ask">La foto en blanc i negre: què hi passa, on és i quan es va fer?</p>
         <p class="q__info">Es veu un grup empenyent un vehicle en un camí de terra. Al document estava girada; l'he posada dreta.</p>
         <textarea aria-label="Peu de la foto en blanc i negre" placeholder="Ex.: Empenyent el camió a…"></textarea>
+        <label class="q__flabel">Quan es va fer?
+          <input type="text" autocomplete="off" placeholder="Ex.: maig 1976, o el dia exacte">
+        </label>
       </div>
     </div>
   </section>
@@ -277,16 +267,24 @@ footer a { color: #f1ede4; }
         <img src="img/portejadors.webp" width="1152" height="864" loading="lazy" alt="Dos portejadors carregats amb farcells pujant per un camí de roca">
         <figcaption>Els portejadors.</figcaption>
       </figure>
+      <div class="q q--date" id="q-data-portejadors" data-label="Data de la foto dels portejadors">
+        <p class="q__label"></p>
+        <p class="q__ask">La foto dels portejadors: quan es va fer?</p>
+        <input type="text" autocomplete="off" aria-label="Data de la foto dels portejadors" placeholder="Ex.: maig 1976, o el dia exacte">
+      </div>
 
       <figure class="photo photo--narrow">
         <img src="img/pendent.webp" width="834" height="1200" loading="lazy" alt="Escaladors en filera pujant per un pendent de neu">
         <figcaption>[Peu de foto pendent]</figcaption>
       </figure>
 
-      <div class="q" id="q-foto-pendent" data-label="Foto dels escaladors a la neu: qui i on?">
+      <div class="q" id="q-foto-pendent" data-label="Foto dels escaladors a la neu: qui, on i quan?">
         <p class="q__label"></p>
-        <p class="q__ask">La foto dels escaladors pujant per la neu: qui són i on és?</p>
+        <p class="q__ask">La foto dels escaladors pujant per la neu: qui són, on és i quan es va fer?</p>
         <textarea aria-label="Peu de la foto dels escaladors a la neu" placeholder="Ex.: Pujant cap al camp 2, a uns 6.500 m"></textarea>
+        <label class="q__flabel">Quan es va fer?
+          <input type="text" autocomplete="off" placeholder="Ex.: maig 1976, o el dia exacte">
+        </label>
       </div>
 
       <figure class="photo photo--narrow">
@@ -294,10 +292,13 @@ footer a { color: #f1ede4; }
         <figcaption>[Peu de foto pendent]</figcaption>
       </figure>
 
-      <div class="q" id="q-foto-escalador" data-label="Foto de l'escalador amb anorac taronja: qui i on?">
+      <div class="q" id="q-foto-escalador" data-label="Foto de l'escalador amb anorac taronja: qui, on i quan?">
         <p class="q__label"></p>
-        <p class="q__ask">La foto de l'escalador amb l'anorac taronja: qui és i on és?</p>
+        <p class="q__ask">La foto de l'escalador amb l'anorac taronja: qui és, on és i quan es va fer?</p>
         <textarea aria-label="Peu de la foto de l'escalador" placeholder="Ex.: El Joan descansant a la glacera de…"></textarea>
+        <label class="q__flabel">Quan es va fer?
+          <input type="text" autocomplete="off" placeholder="Ex.: maig 1976, o el dia exacte">
+        </label>
       </div>
     </div>
   </section>
@@ -308,21 +309,21 @@ footer a { color: #f1ede4; }
       <h2>Al camp base</h2>
 
       <figure class="photo">
-        <div class="ph">Aquí hi anirà la foto de grup al camp base (la del peu de foto imprès). No la posem en línia fins que sapiguem d'on surt: pregunta 10.</div>
+        <img src="img/grup.webp" width="1200" height="629" loading="lazy" alt="Fotografia de grup dels expedicionaris al camp base, uns drets i altres agenollats">
         <figcaption>Grup d'expedicionaris al camp base.</figcaption>
       </figure>
       <p class="names"><b>Drets:</b> Enric Bonastre, Joan Frontera, Jordi Vinyoli, Josep Salvans, Josep M.ª Montfort i Franz A. Ludwig.<br><b>De genolls:</b> Josep Lleonart, Antoni Llasera, Ramon Majó, Jordi Camprubí i Antoni Bahí.</p>
 
-      <div class="q" id="q-grup" data-label="Foto de grup: de quin llibre o revista surt?">
+      <div class="q q--date" id="q-data-grup" data-label="Data de la foto de grup al camp base">
         <p class="q__label"></p>
-        <p class="q__ask">La foto de grup del document té un peu de foto imprès: de quin llibre o revista surt? La podem publicar?</p>
-        <p class="q__info">Els noms d'aquí dalt són els del peu de foto imprès.</p>
-        <textarea aria-label="Origen de la foto de grup" placeholder="Títol del llibre o revista, any, i si tenim permís"></textarea>
+        <p class="q__ask">La foto de grup al camp base: quan es va fer?</p>
+        <input type="text" autocomplete="off" aria-label="Data de la foto de grup al camp base" placeholder="Ex.: maig 1976, o el dia exacte">
       </div>
 
       <div class="q" id="q-noms" data-label="Noms de la foto de grup">
         <p class="q__label"></p>
         <p class="q__ask">Els noms són correctes i en l'ordre bo?</p>
+        <p class="q__info">Són els del peu de foto imprès que hi havia a la foto.</p>
         <label class="opt"><input type="radio" name="q-noms" value="Sí, són correctes"> Sí, són correctes</label>
         <label class="opt"><input type="radio" name="q-noms" value="Cal corregir-ne algun (a sota)"> Cal corregir-ne algun (a sota)</label>
         <textarea aria-label="Correccions als noms" placeholder="Correccions (opcional)"></textarea>
@@ -335,17 +336,18 @@ footer a { color: #f1ede4; }
       <p class="eyebrow">Abans de publicar</p>
       <h2>Unes quantes preguntes més</h2>
 
-      <div class="q" id="q-fotos-autor" data-label="Qui va fer les fotos de l'àlbum i com les acreditem?">
+      <div class="q" id="q-fotos-autor" data-label="Com acreditem les fotos?">
         <p class="q__label"></p>
-        <p class="q__ask">Qui va fer les fotos de l'àlbum (el camió, els portejadors, la neu, l'escalador, el blanc i negre)? Com les acreditem?</p>
-        <textarea aria-label="Autor de les fotos i crèdit" placeholder="Ex.: Arxiu Joan Frontera"></textarea>
+        <p class="q__ask">Les fotos són de l'arxiu del Joan. Com les acreditem a la pàgina?</p>
+        <label class="opt"><input type="radio" name="q-fotos-autor" value="«Fotos: arxiu Joan Frontera»"> «Fotos: arxiu Joan Frontera»</label>
+        <label class="opt"><input type="radio" name="q-fotos-autor" value="D'una altra manera (a sota)"> D'una altra manera (a sota)</label>
+        <textarea aria-label="Crèdit de les fotos" placeholder="Si alguna foto la va fer un company, digues quina i qui (opcional)"></textarea>
       </div>
 
       <div class="q" id="q-permis" data-label="Permís del Joan per publicar">
         <p class="q__label"></p>
-        <p class="q__ask">El Joan està d'acord a publicar aquesta pàgina, amb les fotos i els textos?</p>
+        <p class="q__ask">Estàs d'acord a publicar aquesta pàgina, amb les fotos i els textos?</p>
         <label class="opt"><input type="radio" name="q-permis" value="Sí"> Sí</label>
-        <label class="opt"><input type="radio" name="q-permis" value="Encara no li ho he preguntat"> Encara no li ho he preguntat</label>
         <label class="opt"><input type="radio" name="q-permis" value="Amb condicions (a sota)"> Amb condicions (a sota)</label>
         <textarea aria-label="Condicions o comentaris sobre el permís" placeholder="Comentari (opcional)"></textarea>
       </div>
@@ -423,14 +425,20 @@ footer a { color: #f1ede4; }
   var data = {};
   try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { data = {}; }
 
+  // Text fields of a box: the textarea is "text", the one-line field is the photo's "date".
+  function fields(q) { return Array.prototype.slice.call(q.querySelectorAll('textarea, input[type=text]')); }
+  function key(f) { return f.tagName === 'TEXTAREA' ? 'text' : 'date'; }
   function answer(q) {
     var r = q.querySelector('input[type=radio]:checked');
-    var t = q.querySelector('textarea');
-    return { choice: r ? r.value : '', text: t ? t.value.trim() : '' };
+    var a = { choice: r ? r.value : '' };
+    fields(q).forEach(function (f) { a[key(f)] = f.value.trim(); });
+    return a;
   }
+  // With options, choosing one is enough (the box is a comment); otherwise every field.
   function isDone(q) {
     var a = answer(q);
-    return q.querySelector('input[type=radio]') ? !!a.choice : !!a.text;
+    if (q.querySelector('input[type=radio]')) return !!a.choice;
+    return fields(q).every(function (f) { return !!a[key(f)]; });
   }
   function summary() {
     var d = new Date();
@@ -438,9 +446,10 @@ footer a { color: #f1ede4; }
     qs.forEach(function (q, i) {
       var a = answer(q);
       lines.push((i + 1) + '. ' + q.getAttribute('data-label'));
-      if (!a.choice && !a.text) lines.push('   (sense resposta)');
+      if (!a.choice && !a.text && !a.date) lines.push('   (sense resposta)');
       if (a.choice) lines.push('   → ' + a.choice);
       if (a.text) lines.push('   ' + a.text.replace(/\n/g, '\n   '));
+      if (a.date) lines.push('   Data: ' + a.date);
       lines.push('');
     });
     return lines.join('\n');
@@ -461,8 +470,7 @@ footer a { color: #f1ede4; }
     if (a.choice) {
       q.querySelectorAll('input[type=radio]').forEach(function (r) { if (r.value === a.choice) r.checked = true; });
     }
-    var t = q.querySelector('textarea');
-    if (t && a.text) t.value = a.text;
+    fields(q).forEach(function (f) { if (a[key(f)]) f.value = a[key(f)]; });
     q.addEventListener('input', function () { save(q); });
     q.addEventListener('change', function () { save(q); });
   });
@@ -507,7 +515,7 @@ footer a { color: #f1ede4; }
     try { localStorage.removeItem(KEY); } catch (e) {}
     qs.forEach(function (q) {
       q.querySelectorAll('input[type=radio]').forEach(function (r) { r.checked = false; });
-      var t = q.querySelector('textarea'); if (t) t.value = '';
+      fields(q).forEach(function (f) { f.value = ''; });
     });
     update();
   });
