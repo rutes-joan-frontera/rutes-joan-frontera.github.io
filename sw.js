@@ -1,7 +1,7 @@
 // Keeps the whole guide on the phone after the first visit, so it still
 // opens on the trail without signal. Change VERSION whenever content changes,
 // together with the "Versió" line in the footer of index.html.
-const VERSION = 'rutes-v13';
+const VERSION = 'rutes-v14';
 const FILES = [
   './',
   'index.html',
@@ -36,7 +36,21 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
 
-  // Page: show the saved copy at once (weak signal outdoors), refresh it in the background.
+  // Other pages of the site (e.g. expedicions/): network first, saved copy if offline.
+  var root = new URL('./', location).pathname;
+  var path = new URL(req.url).pathname;
+  if (req.mode === 'navigate' && path !== root && path !== root + 'index.html') {
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(VERSION).then((c) => c.put(req, copy));
+      }
+      return res;
+    }).catch(() => caches.match(req)));
+    return;
+  }
+
+  // The guide: show the saved copy at once (weak signal outdoors), refresh it in the background.
   if (req.mode === 'navigate') {
     const fresh = fetch(req).then((res) => {
       if (res.ok) {
